@@ -33,6 +33,7 @@
       "Bash(yarn build)",
       "Bash(yarn coffeelint:*)",
       "Bash(yarn stylelint:*)",
+      "Bash(~/.config/iterm2/it2 session set-var --peer-name Browser user.browserURL:*)",
       "mcp__appsignal__discover_metrics",
       "mcp__appsignal__get_app_resources",
       "mcp__appsignal__get_applications",

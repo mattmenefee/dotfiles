@@ -66,6 +66,10 @@
 - Do a read-only or local step your tools reach (reading a log, messaging a peer) instead of listing
   it for me. Hand over what needs my credentials, hardware or judgment and, for work another session
   asked for, every step that needs my own message.
+- When you start on something that has a web page, such as an issue, a pull request or documentation
+  I mentioned, show that page in the iTerm2 workgroup's browser so I can follow along: run
+  `~/.config/iterm2/it2 session set-var --peer-name Browser user.browserURL '<URL>'` and ignore any
+  failure
 - Run `/handoff` on your own initiative when it fits: after a substantial round of work, before a
   likely context break or when a review round closes. When I ask for one at the end of the work
   rather than now, the request stands for the rest of the session: run it at the end of every later
