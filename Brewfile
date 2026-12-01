@@ -73,6 +73,7 @@ brew 'mise'
 brew 'yq' # YAML processor (like jq for YAML)
 brew 'awscli' # for S3-compatible object storage, e.g. DigitalOcean Spaces
 cask 'tailscale-app' # Mesh VPN; the `tailscale` formula is the headless daemon, not the macOS app
+cask 'private-internet-access' # Commercial VPN client
 
 # For the Open Source Risk Engine (ORE)
 brew 'cmake'
