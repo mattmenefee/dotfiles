@@ -36,7 +36,8 @@ An orb defined inline under `orbs:` has no version and does not show. Skip a ref
 `@volatile`, which already follows the latest release, or to a `@dev:` label, which names an
 unpublished build.
 
-Add any other pin the project's `CLAUDE.md` or README names.
+Add any other pin the project's `CLAUDE.md`, README or `.claude/rules/` files name, read as
+[Read the Project's Rules Files](SKILL.md#read-the-projects-rules-files) describes.
 
 For each pin, look up the newest stable upstream release and bump to it, following these rules:
 

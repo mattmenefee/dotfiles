@@ -88,13 +88,14 @@ git diff -- package.json '**/package.json'
 ```
 
 Restore every operator that changed and every version that moved down, unless the project's
-`CLAUDE.md` or README says that hold has ended; ask the user when unsure. Restore a held package's
-range whenever it changed at all, even when the operator stayed a caret and the version moved up:
-`yarn up '*'` turns a caret hold on an older major, `^3.7.1`, into `^4.0.0` without changing its
-operator. A package is held when its range was exact or a tilde before the run, when the project's
-`CLAUDE.md` or README says so, or when it also has a `resolutions` entry; a caret range that moved
-up for a package nobody holds is the normal case and stays. For a prerelease or a version that moved
-down, `npm view <pkg> dist-tags --json` shows which tag the project was tracking. Then check the
+`CLAUDE.md`, README or `.claude/rules/` files say that hold has ended; ask the user when unsure.
+Restore a held package's range whenever it changed at all, even when the operator stayed a caret and
+the version moved up: `yarn up '*'` turns a caret hold on an older major, `^3.7.1`, into `^4.0.0`
+without changing its operator. A package is held when its range was exact or a tilde before the run,
+when the project's `CLAUDE.md`, README or `.claude/rules/` files say so, or when it also has a
+`resolutions` entry; a caret range that moved up for a package nobody holds is the normal case and
+stays. For a prerelease or a version that moved down, `npm view <pkg> dist-tags --json` shows which
+tag the project was tracking. Then check the
 [Version-Locked Packages](version-locked.md#version-locked-packages), which name the version a hold
 must take, and put every hold back in one call with the restore prefix:
 
@@ -112,13 +113,14 @@ is a new release: run it in its own call, with the gated prefix.
 
 Holds can also live outside the direct ranges. A `resolutions` block in `package.json` survives the
 re-resolution below. A hold the lock file alone keeps — a transitive package left below its newest
-release with no `resolutions` entry — does not, so if the project's `CLAUDE.md` or README documents
-one, ask the user whether to move it into `resolutions` before going on. A caret hold that neither
-document names and no `resolutions` entry backs looks like any other caret range, so nothing here
-can restore it. When the diff moves a caret across a major whose first release predates the last
-dependency run, an earlier run left that range on the old major, which suggests a deliberate hold:
-ask the user. `npm view <pkg> time --json` dates the major's first release, and this dates the last
-run (Step 1's `git log` searches this month only, so on a month's first run it prints nothing):
+release with no `resolutions` entry — does not, so if the project's `CLAUDE.md`, README or
+`.claude/rules/` files document one, ask the user whether to move it into `resolutions` before going
+on. A caret hold that none of them names and no `resolutions` entry backs looks like any other caret
+range, so nothing here can restore it. When the diff moves a caret across a major whose first
+release predates the last dependency run, an earlier run left that range on the old major, which
+suggests a deliberate hold: ask the user. `npm view <pkg> time --json` dates the major's first
+release, and this dates the last run (Step 1's `git log` searches this month only, so on a month's
+first run it prints nothing):
 
 ```bash
 git log origin/main -1 --format='%ad  %s' --date=short --no-merges -i \

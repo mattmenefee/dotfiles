@@ -113,6 +113,19 @@ git checkout main && git pull
 git checkout -b <branch-name>
 ```
 
+#### Read the Project's Rules Files
+
+List the project's rules files with `find -L .claude/rules -name '*.md'`, which includes
+subdirectories and symlinked directories, then read each one and the project's README with the Read
+tool. A missing `.claude/rules` directory makes `find` exit 1 with `No such file or directory`,
+which means the project has no rules files. A path-scoped rule loads only when Claude reads, writes
+or edits a matching file with its file tools, or views it with `cat` or `head`, and `gem_update` and
+`yarn up` rewrite their lock files through Bash without doing any of these, so a rule may never load
+on its own during a run. Keep what these files, the project's `CLAUDE.md` and its README say about
+holds, pins, specialized agents, credential wrappers and any check required before running specs:
+the steps below consult them. If the conversation is compacted before Step 10, read these files
+again before the step that consults them.
+
 ### Step 3: Update Ruby Dependencies
 
 First lift any release-age hold an earlier run left. List them with
@@ -279,12 +292,13 @@ past that check, and the mismatch raises `Gem::LoadError` only when that code pa
 never moves a gem outside its Gemfile bound, so the usual failure is a hold left stale, too tight or
 no longer matching what it tracks, which brings back the error the hold was set to prevent.
 
-Read the project's `CLAUDE.md` and README for gem holds. For each, check the condition it names
-against what moved in `git diff Gemfile.lock`. When the condition fired — for example "re-read the
-activating line whenever `rails` moves" after a Rails bump — do what it says, reading an installed
-gem's files with `bundle exec gem contents <gem>` and a `grep` for the line it names. Then either
-confirm the hold still holds or put the change it needs to the user; never move a hold unasked. Note
-each hold re-checked or changed for the commit message
+Take the gem holds from the project's `CLAUDE.md`, README and rules files (see
+[Read the Project's Rules Files](#read-the-projects-rules-files)). For each, check the condition it
+names against what moved in `git diff Gemfile.lock`. When the condition fired — for example "re-read
+the activating line whenever `rails` moves" after a Rails bump — do what it says, reading an
+installed gem's files with `bundle exec gem contents <gem>` and a `grep` for the line it names. Then
+either confirm the hold still holds or put the change it needs to the user; never move a hold
+unasked. Note each hold re-checked or changed for the commit message
 ([Step 11](#step-11-build-the-final-commit-message)) and the PR body
 ([Step 12](#step-12-commit-push-and-create-the-pr)).
 
