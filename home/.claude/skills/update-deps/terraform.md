@@ -446,15 +446,15 @@ compromised module release runs during the plan. So before planning a root modul
 its modules this run bumped:
 
 - **No module bumped, or every bumped module comes from a source the user controls** — plan without
-  asking. Provider-only bumps fall here, since their packages are signature-checked
+  asking. Provider-only bumps fall here, since their packages are signature-checked.
 - **Any other module bumped** — stop and ask the user before planning that root module, naming each
   such module, its old and new version and the credentials the session holds. If they decline, treat
-  the root module as one you could not plan
+  the root module as one you could not plan.
 
 A bare `plan` often has no credentials, because the repository loads them through its own wrapper —
 a script under any `scripts/` or `bin/` directory, a `Makefile` target or whatever the project's
-`CLAUDE.md` or README names — which may also write gitignored variable files the plan needs. Look
-for one first:
+`CLAUDE.md`, README or `.claude/rules/` files name — which may also write gitignored variable files
+the plan needs. Look for one first:
 
 ```bash
 git ls-files | grep -iE '(^|/)(scripts|bin)/[^/]*terraform'

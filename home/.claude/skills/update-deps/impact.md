@@ -35,7 +35,8 @@ keywords in its notes:
   serialization or persisted formats, content the app stores (an editor that writes markup), the
   deploy or SSH path, request building or signing, test framework semantics (matchers, mocks,
   example groups) or a Terraform provider resource type the configuration uses. A dependency the
-  project's `CLAUDE.md` names in a hold or a specialized-agent trigger is always Deep.
+  project's `CLAUDE.md`, README or `.claude/rules/` files name in a hold or a specialized-agent
+  trigger is always Deep.
 - **Quick** — everything else. For a direct dependency, read its changelog entry, and where the
   entry is boilerplate, such as a code-generated SDK bump or a packaging fix, read the file list of
   its diff (below) instead. A transitive one gets no changelog read: record in one line why it is
@@ -127,11 +128,12 @@ Two checks settle what reading alone cannot:
 ### Delegate by Domain
 
 When more than one dependency is Deep, delegate the reading by domain; a single Deep dependency the
-main session reads itself. Send each domain to the specialized agent the project's `CLAUDE.md` names
-for it, such as a Rails, frontend, infrastructure or security agent, and fall back to a
-general-purpose agent where it names none. Send them all in one message so they run in parallel, and
-give each its dependencies with their old and new versions, the diff sources and impact levels above
-and the eager-loading and probe checks.
+main session reads itself. Send each domain to the specialized agent the project's `CLAUDE.md` or
+`.claude/rules/` files name for it, such as a Rails, frontend, infrastructure or security agent, and
+fall back to a general-purpose agent where they name none. Send them all in one message so they run
+in parallel, and give each its dependencies with their old and new versions, the text of any hold or
+trigger that made one Deep, the diff sources and impact levels above and the eager-loading and probe
+checks.
 
 The agents work read-only in this checkout: no edits, commits or spec runs. Several agents running
 specs in one checkout corrupt each other's test database, and an isolated worktree is no way around
@@ -142,9 +144,9 @@ the main session runs it.
 ### Verify Before Relaying
 
 Whether the main session or an agent read the diff, the main session runs the specs that cover each
-touchpoint before recording its impact, after whatever check the project's `CLAUDE.md` requires
-before running specs in a shared checkout. An agent's finding is a lead, not a result. Before
-recording one:
+touchpoint before recording its impact, after whatever check the project's `CLAUDE.md` or
+`.claude/rules/` files require before running specs in a shared checkout. An agent's finding is a
+lead, not a result. Before recording one:
 
 - Re-check its load-bearing claim against the live source: the installed gem's file, the compare
   diff or the app's `file:line`. Most findings rest on one or two such claims, each checkable in a
@@ -200,7 +202,7 @@ found in the package itself; the same value read from the project's own configur
 
 ### F1 🔴 Critical - <name> <old> → <new>: <domain, e.g. sanitization> — <one-line impact>
 
-- **Tier** — Deep: <what it touches, and any `CLAUDE.md` hold or agent trigger>
+- **Tier** — Deep: <what it touches, and any hold or agent trigger, with the file that names it>
 - **What changed** — <the change the diff shows, which may differ from the release notes>
 - **Touchpoints** — `<file>:<line>`, …
 - **Impact** — <None, Low or Needs a change, and why>
