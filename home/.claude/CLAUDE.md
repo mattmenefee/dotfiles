@@ -303,7 +303,8 @@ messages are the strictest case: once merged they cannot be edited.
 - Write a Teams message as a finished artifact: summary first, then decisions, then reference. Save
   it to a file and deliver it with `teams-copy <file>`, which copies it as rich text, rather than as
   terminal text. Don't hard-wrap it, and use only the Markdown `teams-copy` supports (see
-  `teams-copy --help`).
+  `teams-copy --help`). Spell out shorthand a skimming reader could misread, and say up front when
+  the message links something only I can open yet, such as a private artifact or a draft issue.
 - A Teams message that starts a new thread comes with a suggested subject line, given separately
   from the body
 - Write a Teams message, email or other team copy around what its readers do not already know: leave
