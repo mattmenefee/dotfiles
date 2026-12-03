@@ -99,12 +99,12 @@ tmux key bindings and options are documented inline in `home/.tmux.conf`.
 1. Start the database services
 
     ```shell
-    brew services start postgresql@18
+    brew services start postgresql@19
     brew services start redis
     ```
 
-    `postgresql@18` is a versioned formula, so Homebrew keeps it keg-only and does not symlink its
-    binaries into the prefix. That is why `.zshrc` puts `/opt/homebrew/opt/postgresql@18/bin` on
+    `postgresql@19` is a versioned formula, so Homebrew keeps it keg-only and does not symlink its
+    binaries into the prefix. That is why `.zshrc` puts `/opt/homebrew/opt/postgresql@19/bin` on
     `PATH` explicitly, and why `psql` only resolves once the dotfiles are linked.
 
 1. Update RubyGems

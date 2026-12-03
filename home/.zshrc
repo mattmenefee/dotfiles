@@ -70,8 +70,8 @@ export RUBY_CONFIGURE_OPTS="--enable-yjit"
 # Enable YJIT
 export RUBY_YJIT_ENABLE=1
 
-# Make postgresql@18 available in the PATH
-export PATH="/opt/homebrew/opt/postgresql@18/bin:$PATH"
+# Make postgresql@19 available in the PATH
+export PATH="/opt/homebrew/opt/postgresql@19/bin:$PATH"
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
 # Added by Claude Code

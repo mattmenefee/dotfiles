@@ -49,7 +49,7 @@ cask 'circleci-public/circleci/circleci@next' # CircleCI CLI (preview build)
 # Databases
 brew 'sqlite'
 brew 'redis'
-brew 'postgresql@18'
+brew 'postgresql@19'
 brew 'pgcli'
 
 # Container tools
