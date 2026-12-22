@@ -1,2 +1,5 @@
 # Claude Code downloads claude.ai skills here through the ~/.claude/skills symlink
 /home/.claude/skills/synced/
+
+# Removed skills are moved here through the same symlink
+/home/.claude/skills/.trash/
