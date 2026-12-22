@@ -76,9 +76,10 @@ Evidence describes; the published record carries only a count for each finding w
 
 ### Reviewing Without Editing
 
-<!-- Keep in sync with What Reviewers May Change in a project's .claude/commands/local-review.md,
-     where one exists, and the shorter copies in its .claude/agents/*-expert.md. The wording differs
-     because `/doc-review`'s reviewers each review one document. -->
+<!-- Keep in sync with What Reviewers May Change in a project's
+     .claude/skills/local-review/reviewer-rules.md, where one exists, and the shorter copies in its
+     .claude/agents/*-expert.md. The wording differs because `/doc-review`'s reviewers each review
+     one document. -->
 
 These bullets are addressed in the second person to the reviewers and the collator, both of which
 read this file. They are instructions, not a sandbox: the agent keeps its `Write` and `Bash` grants
