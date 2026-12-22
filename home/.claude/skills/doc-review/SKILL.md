@@ -38,7 +38,7 @@ them (see Recording the rulings).
 
 ## Scope
 
-<!-- Modeled on Change Set in a project's .claude/commands/local-review.md, where one exists -->
+<!-- Modeled on Change Set in a project's .claude/skills/local-review/SKILL.md, where one exists -->
 
 The **scope** is the set of documents this run reviews. Resolve it from `$ARGUMENTS` before
 dispatching anything:
@@ -256,8 +256,8 @@ lands in one of three places:
 
 ### Re-checking Existing Findings
 
-<!-- Modeled on --reconcile's re-check in a project's .claude/commands/local-review.md, where one
-     exists -->
+<!-- Modeled on --reconcile's re-check in a project's .claude/skills/local-review/reconcile.md,
+     where one exists -->
 
 On a re-review, the orchestrator decides which existing findings still hold, after the reviewers
 return and before the collator runs: the collator writes verdicts and never judges them, and a
@@ -292,9 +292,9 @@ gaps named rather than patching the file by hand, then display the review.
 ### Walkthrough and Finding Selection
 
 <!-- Keep in sync with Walkthrough and Finding Selection in a project's
-     .claude/commands/local-review.md, where one exists. The rules match, except the open-choice
-     check before group work under 3. Proposing an order, not yet ported there; the vocabulary, the
-     file name and the worked example differ. -->
+     .claude/skills/local-review/walkthrough.md, where one exists. The rules match, except the
+     open-choice check before group work under 3. Proposing an order, not yet ported there; the
+     vocabulary, the file name and the worked example differ. -->
 
 After displaying all review output, take the user through three phases. Phases 1 and 2 put findings
 to the user one at a time — decisions and open questions first, then the findings under Not

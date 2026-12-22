@@ -169,8 +169,8 @@ the verdict; it does not praise.
 
 ### Collating the Reports
 
-<!-- Modeled on Forwarding to the collator in a project's .claude/commands/local-review.md, where
-     one exists -->
+<!-- Modeled on Collating the Reports in a project's .claude/skills/local-review/review-file.md,
+     where one exists -->
 
 The collator turns the reviewers' reports into the file:
 
@@ -301,7 +301,7 @@ a finding as decided, so an ❓ Open finding keeps its plain heading.
 **How a ruling that leaves a finding at ❓ is recorded:**
 
 <!-- Keep in sync with the same definition under Tracking Finding Status in a project's
-     .claude/commands/local-review.md, where one exists -->
+     .claude/skills/local-review/review-file.md, where one exists -->
 
 Two rulings leave a finding at ❓ Open: Implement on a finding that was not recommended Implement
 outright — a Defer, a Skip or a split such as `Implement / Defer` — and a ⚖️ ruling whose edit is
